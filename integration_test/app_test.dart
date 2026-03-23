@@ -1,0 +1,26 @@
+import 'package:flutter/material.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_application_1/main.dart' as app;
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('Acceptance test - personalized welcome', (
+    WidgetTester tester,
+  ) async {
+    app.main();
+    await tester.pumpAndSettle();
+
+    // Verifica texto inicial
+    expect(find.text('Hi! My name is Matilde Oliveira Silva.'), findsOneWidget);
+
+    // Insere nome
+    await tester.enterText(find.byType(TextField), 'Ana');
+    await tester.tap(find.text('Submit'));
+    await tester.pumpAndSettle();
+
+    // Verifica mensagem personalizada
+    expect(find.text('Welcome, Ana!'), findsOneWidget);
+  });
+}
